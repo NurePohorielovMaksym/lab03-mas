@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <title>Кошик</title>
+  <meta http-equiv="refresh" content="60;url=/timeout">
+</head>
+<body>
+  <h1>Кошик</h1>
+  <p>Щоб змінити порядок товарів, перетягніть їх мишею.</p>
+  <ul>
+    <li draggable="true" ondragend="reorder()"><img src="p1.jpg" alt="IMG_20931.jpg"> Навушники</li>
+    <li draggable="true" ondragend="reorder()"><img src="p2.jpg" alt="Чорний чохол для телефона"> Чохол</li>
+  </ul>
+  <p style="color:#999;background:#fff">Доставка 80 грн</p>
+  <span role="button" onclick="removeAll()">Очистити кошик</span>
+  <p>Для оплати натисніть зелену кнопку праворуч.</p>
+  <button type="button" onclick="pay()">Далі</button>
+</body>
+</html>

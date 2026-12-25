@@ -1,0 +1,265 @@
+{
+  "state": {
+    "drafts": 2,
+    "feedback": "Виправ: Порушення 7: критерію 3.2.5 немає у WCAG 2.2 A/AA.",
+    "format_issues": [],
+    "request": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <title>Новини університету</title>\n  <meta name=\"viewport\" content=\"width=device-width, user-scalable=no, maximum-scale=1\">\n</head>\n<body>\n  <h1>Новини університету</h1>\n  <marquee>Реєстрація на олімпіаду триває до п'ятниці</marquee>\n  <p style=\"font-size:24px;font-weight:bold\">Відкриття лабораторії</p>\n  <p>Дивіться запис виступу ректора.</p>\n  <video src=\"speech.mp4\" controls></video>\n  <audio src=\"anthem.mp3\" autoplay loop></audio>\n  <iframe src=\"https://example.com/map\"></iframe>\n</body>\n</html>",
+    "operable": {
+      "violations": [
+        {
+          "criterion": "2.2.2",
+          "element": "<marquee>Реєстрація на олімпіаду триває до п'ятниці</marquee>",
+          "problem": "Тег marquee створює рухомий текст, який неможливо зупинити, що ускладнює читання для користувачів із порушеннями зору та когнітивними труднощами.",
+          "fix": "Видаліть тег marquee та замініть його на статичний текст або надайте елементи керування для зупинки анімації.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "2.2.2",
+          "element": "<audio src=\"anthem.mp3\" autoplay loop></audio>",
+          "problem": "Автоматичне відтворення аудіо (autoplay) довше ніж 3 секунди створює проблеми для користувачів із порушеннями зору, які використовують програми читання з екрана, оскільки воно перекриває звукові сигнали.",
+          "fix": "Видаліть атрибут autoplay або надайте доступну кнопку для зупинки відтворення.",
+          "severity": "serious"
+        }
+      ]
+    },
+    "perceivable": {
+      "violations": [
+        {
+          "criterion": "1.4.4",
+          "element": "<meta name=\"viewport\" content=\"width=device-width, user-scalable=no, maximum-scale=1\">",
+          "problem": "Заборона масштабування (user-scalable=no) заважає користувачам з вадами зору збільшувати текст для комфортного читання.",
+          "fix": "Видаліть атрибути user-scalable=no та maximum-scale з метатегу viewport, щоб дозволити користувачам масштабувати сторінку.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "1.2.2",
+          "element": "<video src=\"speech.mp4\" controls></video>",
+          "problem": "Відеоконтент не має субтитрів, що унеможливлює його сприйняття для користувачів із порушеннями слуху.",
+          "fix": "Додайте елемент track з текстовими субтитрами всередину тегу video (наприклад, <track src=\"subs.vtt\" kind=\"subtitles\" srclang=\"uk\" label=\"Українська\">).",
+          "severity": "critical"
+        },
+        {
+          "criterion": "1.2.1",
+          "element": "<audio src=\"anthem.mp3\" autoplay loop></audio>",
+          "problem": "Аудіозапис відтворюється автоматично при завантаженні (autoplay) без можливості управління або надання альтернативи (стенограми), що заважає користувачам екраночитачів.",
+          "fix": "Видаліть атрибут autoplay та надайте текстову стенограму аудіозапису поблизу.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "1.4.2",
+          "element": "<audio src=\"anthem.mp3\" autoplay loop></audio>",
+          "problem": "Аудіо відтворюється автоматично довше 3 секунд і містить цикл (loop) без елементів керування, що створює перешкоди для користувачів з програмами читання з екрана.",
+          "fix": "Видаліть атрибути autoplay та loop і додайте атрибут controls до тегу audio.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "1.3.1",
+          "element": "<iframe src=\"https://example.com/map\"></iframe>",
+          "problem": "Фрейм не має назви або заголовка (атрибута title), через що користувачі скрінридерів не можуть зрозуміти його зміст.",
+          "fix": "Додайте описовий атрибут title до тегу iframe, наприклад, title=\"Карта проїзду\".",
+          "severity": "moderate"
+        }
+      ]
+    },
+    "understandable": {
+      "violations": [
+        {
+          "criterion": "4.1.2",
+          "element": "<iframe src=\"https://example.com/map\"></iframe>",
+          "problem": "Елемент iframe не має доступного імені (accessible name), через що користувачі з екраночитачами не можуть зрозуміти його призначення.",
+          "fix": "Додайте атрибут title до тегу iframe, наприклад, title=\"Мапа розташування університету\".",
+          "severity": "serious"
+        },
+        {
+          "criterion": "3.2.5",
+          "element": "<marquee>Реєстрація на олімпіаду триває до п'ятниці</marquee>",
+          "problem": "Тег marquee створює рухомий текст, який може дезорієнтувати користувачів і його неможливо зупинити.",
+          "fix": "Вилучіть тег marquee та використайте сталий текст для оголошень.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "4.1.2",
+          "element": "<video src=\"speech.mp4\" controls></video>",
+          "problem": "Відеопрогравач не має доступного імені для ідентифікації елемента керування.",
+          "fix": "Додайте атрибут aria-label або title до тегу video з описом вмісту, наприклад, aria-label=\"Запис виступу ректора\".",
+          "severity": "moderate"
+        },
+        {
+          "criterion": "4.1.2",
+          "element": "<audio src=\"anthem.mp3\" autoplay loop></audio>",
+          "problem": "Аудіопрогравач не має доступного імені (accessible name).",
+          "fix": "Додайте атрибут aria-label до тегу audio, наприклад, aria-label=\"Гімн університету\".",
+          "severity": "moderate"
+        }
+      ]
+    },
+    "audit_report": {
+      "summary": "На сторінці новин університету виявлено низку критичних та серйозних порушень доступності. Основні проблеми пов'язані із забороною масштабування екрана, відсутністю субтитрів та доступних імен для медіаелементів, а також використанням застарілого тегу marquee та автоматичним відтворенням аудіо.",
+      "violations": [
+        {
+          "criterion": "1.4.4",
+          "element": "<meta name=\"viewport\" content=\"width=device-width, user-scalable=no, maximum-scale=1\">",
+          "problem": "Заборона масштабування (user-scalable=no) заважає користувачам з вадами зору збільшувати текст для комфортного читання.",
+          "fix": "Видаліть атрибути user-scalable=no та maximum-scale з метатегу viewport, щоб дозволити користувачам масштабувати сторінку.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "1.2.2",
+          "element": "<video src=\"speech.mp4\" controls></video>",
+          "problem": "Відеоконтент не має субтитрів, що унеможливлює його сприйняття для користувачів із порушеннями слуху.",
+          "fix": "Додайте елемент track з текстовими субтитрами всередину тегу video (наприклад, <track src=\"subs.vtt\" kind=\"subtitles\" srclang=\"uk\" label=\"Українська\">).",
+          "severity": "critical"
+        },
+        {
+          "criterion": "1.2.1",
+          "element": "<audio src=\"anthem.mp3\" autoplay loop></audio>",
+          "problem": "Аудіозапис відтворюється автоматично при завантаженні (autoplay) без можливості управління або надання альтернативи (стенограми), що заважає користувачам екраночитачів.",
+          "fix": "Видаліть атрибут autoplay та надайте текстову стенограму аудіозапису поблизу.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "1.4.2",
+          "element": "<audio src=\"anthem.mp3\" autoplay loop></audio>",
+          "problem": "Аудіо відтворюється автоматично довше 3 секунд і містить цикл (loop) без елементів керування, що створює перешкоди для користувачів з програмами читання з екрана.",
+          "fix": "Видаліть атрибути autoplay та loop і додайте атрибут controls до тегу audio.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "2.2.2",
+          "element": "<marquee>Реєстрація на олімпіаду триває до п'ятниці</marquee>",
+          "problem": "Тег marquee створює рухомий текст, який неможливо зупинити, що ускладнює читання для користувачів із порушеннями зору та когнітивними труднощами.",
+          "fix": "Видаліть тег marquee та замініть його на статичний текст або надайте елементи керування для зупинки анімації.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "4.1.2",
+          "element": "<iframe src=\"https://example.com/map\"></iframe>",
+          "problem": "Елемент iframe не має доступного імені (accessible name), через що користувачі з екраночитачами не можуть зрозуміти його призначення.",
+          "fix": "Додайте атрибут title до тегу iframe, наприклад, title=\"Мапа розташування університету\".",
+          "severity": "serious"
+        },
+        {
+          "criterion": "4.1.2",
+          "element": "<video src=\"speech.mp4\" controls></video>",
+          "problem": "Відеопрогравач не має доступного імені для ідентифікації елемента керування.",
+          "fix": "Додайте атрибут aria-label або title до тегу video з описом вмісту, наприклад, aria-label=\"Запис виступу ректора\".",
+          "severity": "moderate"
+        },
+        {
+          "criterion": "4.1.2",
+          "element": "<audio src=\"anthem.mp3\" autoplay loop></audio>",
+          "problem": "Аудіопрогравач не має доступного імені (accessible name).",
+          "fix": "Додайте атрибут aria-label до тегу audio, наприклад, aria-label=\"Гімн університету\".",
+          "severity": "moderate"
+        }
+      ]
+    },
+    "verdict": {
+      "decision": "APPROVE",
+      "comments": []
+    },
+    "stop_reason": "approved",
+    "report": "# Аудит доступності екрана (WCAG 2.2)\n\nНа сторінці новин університету виявлено низку критичних та серйозних порушень доступності. Основні проблеми пов'язані із забороною масштабування екрана, відсутністю субтитрів та доступних імен для медіаелементів, а також використанням застарілого тегу marquee та автоматичним відтворенням аудіо.\n\n## Порушення (8)\n\n### 1. Критерій 1.4.4 (critical)\n- **Елемент:** `<meta name=\"viewport\" content=\"width=device-width, user-scalable=no, maximum-scale=1\">`\n- **Проблема:** Заборона масштабування (user-scalable=no) заважає користувачам з вадами зору збільшувати текст для комфортного читання.\n- **Виправлення:** Видаліть атрибути user-scalable=no та maximum-scale з метатегу viewport, щоб дозволити користувачам масштабувати сторінку.\n\n### 2. Критерій 1.2.2 (critical)\n- **Елемент:** `<video src=\"speech.mp4\" controls></video>`\n- **Проблема:** Відеоконтент не має субтитрів, що унеможливлює його сприйняття для користувачів із порушеннями слуху.\n- **Виправлення:** Додайте елемент track з текстовими субтитрами всередину тегу video (наприклад, `<track src=\"subs.vtt\" kind=\"subtitles\" srclang=\"uk\" label=\"Українська\">`).\n\n### 3. Критерій 1.2.1 (serious)\n- **Елемент:** `<audio src=\"anthem.mp3\" autoplay loop></audio>`\n- **Проблема:** Аудіозапис відтворюється автоматично при завантаженні (autoplay) без можливості управління або надання альтернативи (стенограми), що заважає користувачам екраночитачів.\n- **Виправлення:** Видаліть атрибут autoplay та надайте текстову стенограму аудіозапису поблизу.\n\n### 4. Критерій 1.4.2 (serious)\n- **Елемент:** `<audio src=\"anthem.mp3\" autoplay loop></audio>`\n- **Проблема:** Аудіо відтворюється автоматично довше 3 секунд і містить цикл (loop) без елементів керування, що створює перешкоди для користувачів з програмами читання з екрана.\n- **Виправлення:** Видаліть атрибути autoplay та loop і додайте атрибут controls до тегу audio.\n\n### 5. Критерій 2.2.2 (serious)\n- **Елемент:** `<marquee>Реєстрація на олімпіаду триває до п'ятниці</marquee>`\n- **Проблема:** Тег marquee створює рухомий текст, який неможливо зупинити, що ускладнює читання для користувачів із порушеннями зору та когнітивними труднощами.\n- **Виправлення:** Видаліть тег marquee та замініть його на статичний текст або надайте елементи керування для зупинки анімації.\n\n### 6. Критерій 4.1.2 (serious)\n- **Елемент:** `<iframe src=\"https://example.com/map\"></iframe>`\n- **Проблема:** Елемент iframe не має доступного імені (accessible name), через що користувачі з екраночитачами не можуть зрозуміти його призначення.\n- **Виправлення:** Додайте атрибут title до тегу iframe, наприклад, title=\"Мапа розташування університету\".\n\n### 7. Критерій 4.1.2 (moderate)\n- **Елемент:** `<video src=\"speech.mp4\" controls></video>`\n- **Проблема:** Відеопрогравач не має доступного імені для ідентифікації елемента керування.\n- **Виправлення:** Додайте атрибут aria-label або title до тегу video з описом вмісту, наприклад, aria-label=\"Запис виступу ректора\".\n\n### 8. Критерій 4.1.2 (moderate)\n- **Елемент:** `<audio src=\"anthem.mp3\" autoplay loop></audio>`\n- **Проблема:** Аудіопрогравач не має доступного імені (accessible name).\n- **Виправлення:** Додайте атрибут aria-label до тегу audio, наприклад, aria-label=\"Гімн університету\".\n\n## Рішення\nAPPROVE, чернеток: 2 (причина зупинки: approved)."
+  },
+  "trace": [
+    {
+      "t": 0.0,
+      "author": "a11y_team",
+      "node": "intake@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 1.63,
+      "author": "operable_auditor",
+      "node": "operable_auditor@1",
+      "route": null,
+      "text": "{\n  \"violations\": [\n    {\n      \"criterion\": \"2.2.2\",\n      \"element\": \"<marquee>Реєстрація на олімпіаду триває до п'ятниці</marquee>\",\n      \"problem\": \"Тег marquee створює рухомий текст, який неможливо зупинити, що ускладнює читання для користувачів із порушеннями зору та когнітивними труднощами.\",\n      \"fix\": \"Видаліть тег marquee та замініть його на статичний текст або надайте елементи керування для зупинки анімації.\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"2.2.2\",\n      \"element\": \"<audio src=\\\"anthem.mp3\\\" autoplay loop></audio>\",\n      \"problem\": \"Автоматичне відтворення аудіо (autoplay) довше ніж 3 секунди створює проблеми для користувачів із порушеннями зору, які використовують програми читання з екрана, оскільки воно перекриває звукові сигнали.\",\n      \"fix\": \"Видаліть атрибут autoplay або надайте доступну кнопку для зупинки відтворення.\",\n      \"severity\": \"serious\"\n    }\n  ]\n}"
+    },
+    {
+      "t": 2.07,
+      "author": "perceivable_auditor",
+      "node": "perceivable_auditor@1",
+      "route": null,
+      "text": "{\n  \"violations\": [\n    {\n      \"criterion\": \"1.4.4\",\n      \"element\": \"<meta name=\\\"viewport\\\" content=\\\"width=device-width, user-scalable=no, maximum-scale=1\\\">\",\n      \"problem\": \"Заборона масштабування (user-scalable=no) заважає користувачам з вадами зору збільшувати текст для комфортного читання.\",\n      \"fix\": \"Видаліть атрибути user-scalable=no та maximum-scale з метатегу viewport, щоб дозволити користувачам масштабувати сторінку.\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"1.2.2\",\n      \"element\": \"<video src=\\\"speech.mp4\\\" controls></video>\",\n      \"problem\": \"Відеоконтент не має субтитрів, що унеможливлює його сприйняття для користувачів із порушеннями слуху.\",\n      \"fix\": \"Додайте елемент track з текстовими субтитрами всередину тегу video (наприклад, <track src=\\\"subs.vtt\\\" kind=\\\"subtitles\\\" srclang=\\\"uk\\\" label=\\\"Українська\\\">).\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"1.2.1\",\n      \"element\": \"<audio src=\\\"anthem.mp3\\\" autoplay loop></audio>\",\n      \"problem\": \"Аудіозапис відтворюється автоматично при завантаженні (autoplay) без можливості управління або надання альтернативи (стенограми), що заважає користувачам екраночитачів.\",\n      \"fix\": \"Видаліть атрибут autoplay та надайте текстову стенограму аудіозапису поблизу.\",\n      \"severity\": \"serious\"\n    },\n    {\n      \"criterion\": \"1.4.2\",\n      \"element\": \"<audio src=\\\"anthem.mp3\\\" autoplay loop></audio>\",\n      \"problem\": \"Аудіо відтворюється автоматично довше 3 секун"
+    },
+    {
+      "t": 3.69,
+      "author": "understandable_auditor",
+      "node": "understandable_auditor@1",
+      "route": null,
+      "text": "{\"violations\":[{\"criterion\":\"4.1.2\",\"element\":\"<iframe src=\\\"https://example.com/map\\\"></iframe>\",\"problem\":\"Елемент iframe не має доступного імені (accessible name), через що користувачі з екраночитачами не можуть зрозуміти його призначення.\",\"fix\":\"Додайте атрибут title до тегу iframe, наприклад, title=\\\"Мапа розташування університету\\\".\",\"severity\":\"serious\"},{\"criterion\":\"3.2.5\",\"element\":\"<marquee>Реєстрація на олімпіаду триває до п'ятниці</marquee>\",\"problem\":\"Тег marquee створює рухомий текст, який може дезорієнтувати користувачів і його неможливо зупинити.\",\"fix\":\"Вилучіть тег marquee та використайте сталий текст для оголошень.\",\"severity\":\"serious\"},{\"criterion\":\"4.1.2\",\"element\":\"<video src=\\\"speech.mp4\\\" controls></video>\",\"problem\":\"Відеопрогравач не має доступного імені для ідентифікації елемента керування.\",\"fix\":\"Додайте атрибут aria-label або title до тегу video з описом вмісту, наприклад, aria-label=\\\"Запис виступу ректора\\\".\",\"severity\":\"moderate\"},{\"criterion\":\"4.1.2\",\"element\":\"<audio src=\\\"anthem.mp3\\\" autoplay loop></audio>\",\"problem\":\"Аудіопрогравач не має доступного імені (accessible name).\",\"fix\":\"Додайте атрибут aria-label до тегу audio, наприклад, aria-label=\\\"Гімн університету\\\".\",\"severity\":\"moderate\"}]}"
+    },
+    {
+      "t": 3.69,
+      "author": "a11y_team",
+      "node": "audits@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 6.95,
+      "author": "report_writer",
+      "node": "report_writer@1",
+      "route": null,
+      "text": "{\n  \"summary\": \"На сторінці виявлено численні порушення доступності, зокрема заборону масштабування, відсутність субтитрів до відео та неконтрольоване автоматичне відтворення аудіо й анімації. Ці проблеми критично ускладнюють взаємодію з контентом для користувачів із вадами зору, слуху та когнітивними труднощами.\",\n  \"violations\": [\n    {\n      \"criterion\": \"1.4.4\",\n      \"element\": \"<meta name=\\\"viewport\\\" content=\\\"width=device-width, user-scalable=no, maximum-scale=1\\\">\",\n      \"problem\": \"Заборона масштабування (user-scalable=no) заважає користувачам з вадами зору збільшувати текст для комфортного читання.\",\n      \"fix\": \"Видаліть атрибути user-scalable=no та maximum-scale з метатегу viewport, щоб дозволити користувачам масштабувати сторінку.\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"1.2.2\",\n      \"element\": \"<video src=\\\"speech.mp4\\\" controls></video>\",\n      \"problem\": \"Відеоконтент не має субтитрів, що унеможливлює його сприйняття для користувачів із порушеннями слуху.\",\n      \"fix\": \"Додайте елемент track з текстовими субтитрами всередину тегу video (наприклад, <track src=\\\"subs.vtt\\\" kind=\\\"subtitles\\\" srclang=\\\"uk\\\" label=\\\"Українська\\\">).\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"1.2.1\",\n      \"element\": \"<audio src=\\\"anthem.mp3\\\" autoplay loop></audio>\",\n      \"problem\": \"Аудіозапис відтворюється автоматично при завантаженні (autoplay) без можливості управління або надання альтернативи (стенограми), що заважає користувач"
+    },
+    {
+      "t": 6.95,
+      "author": "a11y_team",
+      "node": "check_wcag@1",
+      "route": "fix",
+      "text": ""
+    },
+    {
+      "t": 10.27,
+      "author": "report_writer",
+      "node": "report_writer@2",
+      "route": null,
+      "text": "{\n  \"summary\": \"На сторінці новин університету виявлено низку критичних та серйозних порушень доступності. Основні проблеми пов'язані із забороною масштабування екрана, відсутністю субтитрів та доступних імен для медіаелементів, а також використанням застарілого тегу marquee та автоматичним відтворенням аудіо.\",\n  \"violations\": [\n    {\n      \"criterion\": \"1.4.4\",\n      \"element\": \"<meta name=\\\"viewport\\\" content=\\\"width=device-width, user-scalable=no, maximum-scale=1\\\">\",\n      \"problem\": \"Заборона масштабування (user-scalable=no) заважає користувачам з вадами зору збільшувати текст для комфортного читання.\",\n      \"fix\": \"Видаліть атрибути user-scalable=no та maximum-scale з метатегу viewport, щоб дозволити користувачам масштабувати сторінку.\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"1.2.2\",\n      \"element\": \"<video src=\\\"speech.mp4\\\" controls></video>\",\n      \"problem\": \"Відеоконтент не має субтитрів, що унеможливлює його сприйняття для користувачів із порушеннями слуху.\",\n      \"fix\": \"Додайте елемент track з текстовими субтитрами всередину тегу video (наприклад, <track src=\\\"subs.vtt\\\" kind=\\\"subtitles\\\" srclang=\\\"uk\\\" label=\\\"Українська\\\">).\",\n      \"severity\": \"critical\"\n    },\n    {\n      \"criterion\": \"1.2.1\",\n      \"element\": \"<audio src=\\\"anthem.mp3\\\" autoplay loop></audio>\",\n      \"problem\": \"Аудіозапис відтворюється автоматично при завантаженні (autoplay) без можливості управління або надання альтернативи (стенограми), що заважає користувачам "
+    },
+    {
+      "t": 10.28,
+      "author": "a11y_team",
+      "node": "check_wcag@2",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 11.79,
+      "author": "critic",
+      "node": "critic@1",
+      "route": null,
+      "text": "{\n  \"decision\": \"APPROVE\",\n  \"comments\": []\n}"
+    },
+    {
+      "t": 11.79,
+      "author": "a11y_team",
+      "node": "gate@1",
+      "route": "publish",
+      "text": ""
+    },
+    {
+      "t": 11.79,
+      "author": "a11y_team",
+      "node": "publish@1",
+      "route": null,
+      "text": "# Аудит доступності екрана (WCAG 2.2)\n\nНа сторінці новин університету виявлено низку критичних та серйозних порушень доступності. Основні проблеми пов'язані із забороною масштабування екрана, відсутністю субтитрів та доступних імен для медіаелементів, а також використанням застарілого тегу marquee та автоматичним відтворенням аудіо.\n\n## Порушення (8)\n\n### 1. Критерій 1.4.4 (critical)\n- **Елемент:** `<meta name=\"viewport\" content=\"width=device-width, user-scalable=no, maximum-scale=1\">`\n- **Проблема:** Заборона масштабування (user-scalable=no) заважає користувачам з вадами зору збільшувати текст для комфортного читання.\n- **Виправлення:** Видаліть атрибути user-scalable=no та maximum-scale з метатегу viewport, щоб дозволити користувачам масштабувати сторінку.\n\n### 2. Критерій 1.2.2 (critical)\n- **Елемент:** `<video src=\"speech.mp4\" controls></video>`\n- **Проблема:** Відеоконтент не має субтитрів, що унеможливлює його сприйняття для користувачів із порушеннями слуху.\n- **Виправлення:** Додайте елемент track з текстовими субтитрами всередину тегу video (наприклад, `<track src=\"subs.vtt\" kind=\"subtitles\" srclang=\"uk\" label=\"Українська\">`).\n\n### 3. Критерій 1.2.1 (serious)\n- **Елемент:** `<audio src=\"anthem.mp3\" autoplay loop></audio>`\n- **Проблема:** Аудіозапис відтворюється автоматично при завантаженні (autoplay) без можливості управління або надання альтернативи (стенограми), що заважає користувачам екраночитачів.\n- **Виправлення:** Видаліть атрибут autoplay та надайте текстову"
+    }
+  ],
+  "llm_calls": {
+    "operable_auditor": 1,
+    "perceivable_auditor": 1,
+    "understandable_auditor": 1,
+    "report_writer": 2,
+    "critic": 1
+  },
+  "tokens": {
+    "operable_auditor": 619,
+    "perceivable_auditor": 994,
+    "understandable_auditor": 689,
+    "report_writer": 6755,
+    "critic": 2252
+  },
+  "seconds": 11.79
+}

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head><title>Реєстрація</title></head>
+<body>
+  <h1>Реєстрація</h1>
+  <form action="/register" method="post">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" value="ivan@" style="border:2px solid red">
+    <label for="pass">Пароль</label>
+    <input id="pass" type="password" autocomplete="new-password" onpaste="return false">
+    <button type="button" aria-label="Підказка" style="width:12px;height:12px;padding:0">?</button>
+    <button type="submit" tabindex="5" aria-label="Submit form">Зареєструватися</button>
+  </form>
+  <a href="/login" style="outline:none">Увійти в наявний кабінет</a>
+</body>
+</html>

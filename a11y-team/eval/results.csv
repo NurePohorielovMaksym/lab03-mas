@@ -1,0 +1,11 @@
+id,system,violations,format_issues,principles,known_found,known_total,drafts,stop_reason,llm_calls,tokens,seconds
+S1,team,9,0,4,7,7,1,approved,5,8017,9.75
+S1,solo,6,0,3,5,7,1,single call,1,1128,2.95
+S2,team,4,0,3,4,6,1,approved,5,6204,6.18
+S2,solo,3,0,1,3,6,1,single call,1,948,1.67
+S3,team,6,0,4,3,6,2,approved,6,11249,11.47
+S3,solo,5,2,2,2,6,1,single call,1,1246,3.26
+S4,team,8,0,3,5,6,2,approved,6,11309,11.79
+S4,solo,6,0,2,5,6,1,single call,1,1231,2.81
+S5,team,9,0,4,6,6,2,approved,6,13057,16.45
+S5,solo,7,0,3,4,6,1,single call,1,1523,7.8

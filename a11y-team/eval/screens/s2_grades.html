@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Журнал оцінок</title></head>
+<body>
+  <h1>Журнал оцінок</h1>
+  <p>Червоним кольором позначено незараховані роботи.</p>
+  <table>
+    <tr><td>Студент</td><td>ЛР 1</td><td>ЛР 2</td></tr>
+    <tr><td>Коваль</td><td style="color:#c00">45</td><td>88</td></tr>
+  </table>
+  <button onclick="save()"><svg width="16" height="16"><path d="M2 2h12v12H2z"/></svg></button>
+  <select onchange="location.href=this.value">
+    <option value="/g1">Група 1</option><option value="/g2">Група 2</option>
+  </select>
+  <div id="status">Збережено</div>
+</body>
+</html>

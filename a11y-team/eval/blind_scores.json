@@ -1,0 +1,52 @@
+{
+  "S1": {
+    "order": [
+      "solo",
+      "team"
+    ],
+    "scores": {
+      "solo": 1,
+      "team": 2
+    }
+  },
+  "S2": {
+    "order": [
+      "team",
+      "solo"
+    ],
+    "scores": {
+      "team": 1,
+      "solo": 1
+    }
+  },
+  "S3": {
+    "order": [
+      "team",
+      "solo"
+    ],
+    "scores": {
+      "team": 1,
+      "solo": 1
+    }
+  },
+  "S4": {
+    "order": [
+      "team",
+      "solo"
+    ],
+    "scores": {
+      "team": 1,
+      "solo": 1
+    }
+  },
+  "S5": {
+    "order": [
+      "solo",
+      "team"
+    ],
+    "scores": {
+      "solo": 2,
+      "team": 1
+    }
+  }
+}
